@@ -308,5 +308,129 @@
       "పోషకాహారానికి ప్రోటీన్, పీచు అవసరం"
     ],
     "footer": "ఆరోగ్యమే లక్ష్యం"
+  },
+  "what a balanced telangana meal looks like": {
+    "telugu_title": "సమతుల్య తెలంగాణ భోజనం",
+    "telugu_subtitle": "మిల్లెట్, జొన్న, కూరగాయల సమతుల్య కలయిక",
+    "rows": [
+      {
+        "time": "ఉదయం 6-7 AM",
+        "good_food": "millet porridge",
+        "bad_food": "white rice",
+        "good_label": "మిల్లెట్ పప్పు",
+        "bad_label": "తెల్ల అన్నం"
+      },
+      {
+        "time": "ఉదయం 7-9 AM",
+        "good_food": "jowar roti with vegetables",
+        "bad_food": "white bread",
+        "good_label": "జొన్న రొట్టె కూరగాయలు",
+        "bad_label": "తెల్ల బ్రెడ్"
+      },
+      {
+        "time": "మధ్యాహ్నం 10-11 AM",
+        "good_food": "fruit and nuts",
+        "bad_food": "fried pakora",
+        "good_label": "పండ్లు గింజలు",
+        "bad_label": "వేపిన పకోరా"
+      },
+      {
+        "time": "మధ్యాహ్నం 12-2 PM",
+        "good_food": "jowar roti dal vegetables",
+        "bad_food": "white rice fried fish",
+        "good_label": "జొన్న రొట్టె పప్పు కూరగాయలు",
+        "bad_label": "తెల్ల అన్నం వేపిన చేప"
+      },
+      {
+        "time": "సాయంత్రం 4-6 PM",
+        "good_food": "millet dosa with curd",
+        "bad_food": "potato chips",
+        "good_label": "మిల్లెట్ దోస పెరుగు",
+        "bad_label": "ఆలూ చిప్స్"
+      },
+      {
+        "time": "రాత్రి 7-8:30 PM",
+        "good_food": "whole wheat roti vegetables milk",
+        "bad_food": "butter naan sugar drink",
+        "good_label": "గోధుమ రొట్టె కూరగాయలు పాలు",
+        "bad_label": "బట్టర్ నాన్ చక్కెర పానీయం"
+      },
+      {
+        "time": "నిద్రకు ముందు 9-10 PM",
+        "good_food": "warm milk with turmeric",
+        "bad_food": "cold soda",
+        "good_label": "వెచ్చని పాలు పసుపు",
+        "bad_label": "చల్లని సోడా"
+      }
+    ],
+    "tips": [
+      "ప్రతి భోజనంలో మిల్లెట్ చేర్చండి",
+      "జొన్న రొట్టెతో ప్రోటీన్ పొందండి",
+      "కూరగాయలు ఎక్కువగా తినండి",
+      "తెల్ల అన్నం బదులు గోధుమ లేదా మిల్లెట్ వాడండి"
+    ],
+    "footer": "ఆరోగ్యమే సంపద"
+  },
+  "7 ways to cut salt without losing taste": {
+    "telugu_title": "ఉప్పు తగ్గించే 7 మార్గాలు",
+    "telugu_subtitle": "రుచిని నిలుపుతూ ఆరోగ్యంగా",
+    "rows": [
+      {
+        "time": "విధానం 1",
+        "good_food": "lemon juice",
+        "bad_food": "extra salt",
+        "good_label": "నిమ్మ రసం",
+        "bad_label": "అధిక ఉప్పు"
+      },
+      {
+        "time": "విధానం 2",
+        "good_food": "herbs mix",
+        "bad_food": "plain salt",
+        "good_label": "సుగంధ ద్రవ్యాలు",
+        "bad_label": "సాదా ఉప్పు"
+      },
+      {
+        "time": "విధానం 3",
+        "good_food": "vinegar",
+        "bad_food": "salted sauce",
+        "good_label": "సిరకా వినిగర్",
+        "bad_label": "ఉప్పు సాస్"
+      },
+      {
+        "time": "విధానం 4",
+        "good_food": "garlic paste",
+        "bad_food": "salted butter",
+        "good_label": "వెల్లులి పేస్ట్",
+        "bad_label": "ఉప్పు వెన్న"
+      },
+      {
+        "time": "విధానం 5",
+        "good_food": "spice blend",
+        "bad_food": "salted chips",
+        "good_label": "మసాలా మిశ్రమం",
+        "bad_label": "ఉప్పు చిప్స్"
+      },
+      {
+        "time": "విధానం 6",
+        "good_food": "yogurt dip",
+        "bad_food": "salted dip",
+        "good_label": "పెరుగు డిప్",
+        "bad_label": "ఉప్పు డిప్"
+      },
+      {
+        "time": "విధానం 7",
+        "good_food": "roasted nuts",
+        "bad_food": "salted nuts",
+        "good_label": "వేపిన గింజలు",
+        "bad_label": "ఉప్పు గింజలు"
+      }
+    ],
+    "tips": [
+      "నిమ్మ రసం లేదా వినిగర్ చేర్చండి",
+      "సుగంధ ద్రవ్యాలు రుచిని పెంచుతాయి",
+      "వెల్లులి, ఉల్లిపాయలు ఉప్పు అవసరం తగ్గిస్తాయి",
+      "గింజలు, పప్పులు మసాలాతో వండి ఉప్పు తగ్గించండి"
+    ],
+    "footer": "రుచితో ఆరోగ్యం"
   }
 }
