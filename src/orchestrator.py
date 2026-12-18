@@ -24,39 +24,103 @@ class ShortsOrchestrator:
 
         self.video_counter = 0
         self.music_index = 0
+
+        # Audio queue: each song is selected once per rotation.
+        # Persistent audio rotation queue.
+        self.music_queue = []
         self.state_path = "output/state.json"
+
         self._load_state()
+        self._prepare_music_queue()
 
     # ────────────────────────────────────────────────────────────────
     def _load_state(self):
+        self.saved_music_queue = []
+
         if os.path.exists(self.state_path):
             with open(self.state_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                self.video_counter = data.get("counter", 0)
-                self.music_index = data.get("music_index", 0)
+
+            self.video_counter = data.get("counter", 0)
+            self.music_index = data.get("music_index", 0)
+            self.saved_music_queue = data.get("music_queue", [])
+
+    def _prepare_music_queue(self):
+        music_folder = "assets/music"
+
+        if not os.path.isdir(music_folder):
+            raise FileNotFoundError(
+                f"Music folder not found: {music_folder}"
+            )
+
+        available_tracks = sorted(
+            [
+                os.path.join(music_folder, filename)
+                for filename in os.listdir(music_folder)
+                if filename.lower().endswith(".mp3")
+                   and os.path.isfile(
+                os.path.join(music_folder, filename)
+            )
+            ],
+            key=lambda path: [
+                int(part) if part.isdigit() else part.lower()
+                for part in __import__("re").split(
+                    r"(\d+)", os.path.basename(path)
+                )
+            ]
+        )
+
+        if not available_tracks:
+            raise RuntimeError("No MP3 songs found.")
+
+        # Continue the previous rotation, excluding deleted files.
+        self.music_queue = [
+            track for track in self.saved_music_queue
+            if track in available_tracks
+        ]
+
+        # Add newly discovered tracks that aren't already queued.
+        for track in available_tracks:
+            if track not in self.music_queue:
+                self.music_queue.append(track)
+
+        # If the previous rotation is finished, start a new rotation.
+        if not self.music_queue:
+            self.music_queue = available_tracks.copy()
+
+        print(f"Music queue loaded: {len(self.music_queue)} songs")
 
     def _save_state(self):
         os.makedirs("output", exist_ok=True)
+
         with open(self.state_path, "w", encoding="utf-8") as f:
             json.dump(
                 {
                     "counter": self.video_counter,
                     "music_index": self.music_index,
+                    "music_queue": self.music_queue,
                 },
                 f,
                 indent=2,
             )
 
     def _next_music(self):
-        tracks = self.config.get("music_rotation", [])
-        if not tracks:
+        if not self.music_queue:
+            print("All songs in the current rotation are used.")
             return None
-        for _ in range(len(tracks)):
-            track = tracks[self.music_index % len(tracks)]
-            self.music_index += 1
-            if os.path.exists(track):
-                return track
-        return None
+
+        track = self.music_queue.pop(0)
+        self.music_index += 1
+
+        # Persist the queue immediately.
+        self._save_state()
+
+        print(
+            f"Selected song: {track} | "
+            f"Remaining songs: {len(self.music_queue)}"
+        )
+
+        return track
 
     @staticmethod
     def _apply_text_fixes(content: dict, issues: list) -> dict:
@@ -151,6 +215,11 @@ class ShortsOrchestrator:
         # 4. Video
         print("\n[4/5] Composing video...")
         music = self._next_music()
+
+        if not music:
+            print("No more songs available.")
+            return False
+
         print(f"    → Using music: {music}")
         video_path = self.video_comp.compose(
             poster_png=poster_png,
@@ -172,11 +241,49 @@ class ShortsOrchestrator:
                 description=self.config["video_description"],
                 privacy=self.config["privacy_status"],
             )
+
         except Exception as e:
             print(f"    ✗ Upload failed: {e}")
+
+            # Put the failed song back at the front.
+            self.music_queue.insert(0, music)
+
             self._save_state()
             return False
 
         self._save_state()
         print(f"\n✓ Done. Video ID: {vid}")
         return True
+
+    def run_batch(self):
+        total = len(self.music_queue)
+
+        if total == 0:
+            print("No songs available in the current rotation.")
+            return False
+
+        print(f"\nStarting audio rotation: {total} videos")
+
+        successful = 0
+        failed = 0
+
+        for index in range(total):
+            print(
+                f"\n========== VIDEO {index + 1}/{total} =========="
+            )
+
+            result = self.run_cycle()
+
+            if result:
+                successful += 1
+            else:
+                failed += 1
+
+        print("\n========== ROTATION SUMMARY ==========")
+        print(f"Successful uploads: {successful}")
+        print(f"Failed cycles: {failed}")
+        print(f"Songs remaining: {len(self.music_queue)}")
+
+        self._save_state()
+
+        return failed == 0

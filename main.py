@@ -21,12 +21,12 @@ log = logging.getLogger(__name__)
 
 
 def job():
-    """The scheduled task."""
+    """Generate and upload one Short for each available song."""
     try:
         orch = ShortsOrchestrator()
-        orch.run_cycle()
+        orch.run_batch()
     except Exception as e:
-        log.error(f"Cycle failed: {e}", exc_info=True)
+        log.error(f"Batch failed: {e}", exc_info=True)
 
 
 if __name__ == "__main__":
