@@ -73,22 +73,22 @@ class ShortsOrchestrator:
         if not available_tracks:
             raise RuntimeError("No MP3 songs found.")
 
-        # Continue the previous rotation, excluding deleted files.
+        # Keep only tracks that still exist.
         self.music_queue = [
             track for track in self.saved_music_queue
             if track in available_tracks
         ]
 
-        # Add newly discovered tracks that aren't already queued.
+        # Add new tracks without duplicating existing queue entries.
         for track in available_tracks:
             if track not in self.music_queue:
                 self.music_queue.append(track)
 
-        # If the previous rotation is finished, start a new rotation.
+        # Start another rotation when all tracks have been consumed.
         if not self.music_queue:
             self.music_queue = available_tracks.copy()
 
-        print(f"Music queue loaded: {len(self.music_queue)} songs")
+        print(f"Music rotation ready: {len(self.music_queue)} songs")
 
     def _save_state(self):
         os.makedirs("output", exist_ok=True)
@@ -106,19 +106,19 @@ class ShortsOrchestrator:
 
     def _next_music(self):
         if not self.music_queue:
-            print("All songs in the current rotation are used.")
-            return None
+            self.music_queue = [
+                os.path.join("assets/music", filename)
+                for filename in sorted(os.listdir("assets/music"))
+                if filename.lower().endswith(".mp3")
+            ]
 
         track = self.music_queue.pop(0)
         self.music_index += 1
 
-        # Persist the queue immediately.
         self._save_state()
 
-        print(
-            f"Selected song: {track} | "
-            f"Remaining songs: {len(self.music_queue)}"
-        )
+        print(f"Selected music: {track}")
+        print(f"Remaining songs: {len(self.music_queue)}")
 
         return track
 
