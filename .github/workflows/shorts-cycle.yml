@@ -55,7 +55,7 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PIXABAY_API_KEYS: ${{ secrets.PIXABAY_API_KEYS }}
-        run: python main.py
+        run: python main1.1.py
 
       # Persist music rotation state in Git.
       - name: Save music rotation state
