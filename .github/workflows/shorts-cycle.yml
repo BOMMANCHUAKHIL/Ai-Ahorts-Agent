@@ -47,11 +47,8 @@ jobs:
           echo "Current branch:"
           git branch --show-current
 
-          echo "Repository files:"
-          ls -la
-
-          if [ ! -f "main1.1.py" ]; then
-            echo "ERROR: main1.1.py not found in repository root."
+          if [ ! -f "main.py" ]; then
+            echo "ERROR: main.py not found."
             exit 1
           fi
 
@@ -81,8 +78,7 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PIXABAY_API_KEYS: ${{ secrets.PIXABAY_API_KEYS }}
-        run: |
-          python "main1.1.py"
+        run: python main.py
 
       # 8. Save music rotation state to Git
       - name: Save music rotation state
