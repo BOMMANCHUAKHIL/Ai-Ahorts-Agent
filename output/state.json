@@ -1,6 +1,6 @@
 {
-  "counter": 2,
-  "music_index": 2,
+  "counter": 3,
+  "music_index": 3,
   "music_queue": [
     "assets/music/track01.mp3",
     "assets/music/track02.mp3",
