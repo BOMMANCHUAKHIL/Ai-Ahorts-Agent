@@ -95,11 +95,16 @@ jobs:
 
               git commit -m "Update Shorts music rotation state"
 
-              # Get the latest remote branch changes.
+                            # Get the latest remote branch changes.
               git fetch origin main1.1
 
-              # Replay the state commit on top of the latest branch.
-              git rebase origin/main1.1
+              # Show any generated tracked-file changes.
+              echo "===== Git status before rebase ====="
+              git status --short
+              git diff --stat
+
+              # Temporarily preserve unstaged changes during rebase.
+              git -c rebase.autoStash=true rebase origin/main1.1
 
               # Push the updated state.
               git push origin HEAD:main1.1
