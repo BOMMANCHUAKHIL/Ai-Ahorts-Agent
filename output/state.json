@@ -1,0 +1,19 @@
+{
+  "counter": 1,
+  "music_index": 1,
+  "music_queue": [
+    "assets/music/track01.mp3",
+    "assets/music/track02.mp3",
+    "assets/music/track03.mp3",
+    "assets/music/track04.mp3",
+    "assets/music/track05.mp3",
+    "assets/music/track06.mp3",
+    "assets/music/track07.mp3",
+    "assets/music/track08.mp3",
+    "assets/music/track09.mp3",
+    "assets/music/track10.mp3",
+    "assets/music/track11.mp3",
+    "assets/music/track012.mp3",
+    "assets/music/track13.mp3"
+  ]
+}
