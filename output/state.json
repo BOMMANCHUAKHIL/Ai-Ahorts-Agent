@@ -1,8 +1,7 @@
 {
-  "counter": 11,
-  "music_index": 10,
+  "counter": 12,
+  "music_index": 11,
   "music_queue": [
-    "assets/music/track08.mp3",
     "assets/music/track09.mp3",
     "assets/music/track10.mp3",
     "assets/music/track11.mp3",
@@ -13,6 +12,7 @@
     "assets/music/track03.mp3",
     "assets/music/track04.mp3",
     "assets/music/track05.mp3",
-    "assets/music/track06.mp3"
+    "assets/music/track06.mp3",
+    "assets/music/track07.mp3"
   ]
 }
